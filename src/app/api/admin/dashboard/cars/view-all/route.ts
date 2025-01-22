@@ -7,8 +7,7 @@ import Connection from "@/app/DbConnection/page";
 
 export const GET =async(req:any)=>{
     await Connection();
-    
-    
+
         try {
           
             const result = await PickedCarModel.find();

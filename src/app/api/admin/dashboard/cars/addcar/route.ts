@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import PickedCarModel from "@/app/Models/picked_car";
 import Connection from "@/app/DbConnection/page";
 
-export const POST = async(req:any,res:any)=>{
+export const POST=async(req:any,res:any)=>{
 await Connection();
 try {
     const {carBrand,LicencPlate,serialNumber,customerPhone ,branch}=
