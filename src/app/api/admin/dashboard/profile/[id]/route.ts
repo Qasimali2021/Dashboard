@@ -9,12 +9,8 @@ export const PUT=async(req:any,{params}:any)=>{
         const {fullName, email ,password } = await req.json();
         const data = {
             fullName,
-<<<<<<< HEAD
             email, 
             
-=======
-            email,
->>>>>>> shabbir
             password,
             // image
         }
