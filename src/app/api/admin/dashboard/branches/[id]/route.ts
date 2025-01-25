@@ -1,13 +1,11 @@
-import driverModel from "@/app/Models/user";
 import Connection from "@/app/DbConnection/page";
-import { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import BranchesModel from "@/app/Models/branches";
 
 ////////////////View Record //////////////////////
 
 
-export const GET =async(req:any,{params}:any)=>{
+export const GET =async({params}:any)=>{
     await Connection();
     try {
         const id = await params.id;
