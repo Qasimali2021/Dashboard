@@ -1,6 +1,5 @@
-import driverModel from "@/app/Models/user";
 import Connection from "@/app/DbConnection/page";
-import { NextRequest } from "next/server";
+
 import { NextResponse } from "next/server";
 import BranchesModel from "@/app/Models/branches";
 
@@ -25,7 +24,7 @@ export const GET =async(req:any,{params}:any)=>{
 
     } catch (error) {
         return NextResponse.json({message:"Error In TryCatch Block",error}) 
-        console.log(error); 
+      
     }
 
 }

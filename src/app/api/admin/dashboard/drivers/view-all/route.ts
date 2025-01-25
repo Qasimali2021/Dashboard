@@ -1,6 +1,5 @@
-import BranchesModel from "@/app/Models/branches";
+// import BranchesModel from "@/app/Models/branches";
 import driverModel from "@/app/Models/user";
-import { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import Connection from "@/app/DbConnection/page";
 

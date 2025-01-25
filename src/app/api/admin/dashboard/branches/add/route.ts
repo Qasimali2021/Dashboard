@@ -1,11 +1,10 @@
-import driverModel from "@/app/Models/user";
-import { NextRequest } from "next/server";
+
 import { NextResponse } from "next/server";
 import Connection from "@/app/DbConnection/page";
-import bcrypt from "bcrypt";
+// import bcrypt from "bcrypt";
 import BranchesModel from "@/app/Models/branches";
 
-export const POST =async(req:any, res:any)=>{
+export const POST =async(req:any)=>{
     await Connection();
     const{name,address} = await req.json();
     try {

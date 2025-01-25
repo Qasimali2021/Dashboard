@@ -1,78 +1,68 @@
-// import nextConnect from 'next-connect'; 
-// import { useMulter } from '@/app/lib/multer';
-// import handler from '@/app/lib/nextConnect';
-// // const handler = nextConnect()
-//  handler.use(useMulter)
-//  .post((req:any, res:any) => {
-//     const file = req.file;
-//     console.log("file is here: " ,file)
-//     if (!file) {
-//       return res.status(400).json({ error: 'No file uploaded' });
-//     }
+// import multer from 'multer';
+// import multerS3 from 'multer-s3';
+// import aws from 'aws-sdk';
+// import Connection from '@/app/DbConnection/page';
+// import imageModel from '@/app/Models/image';
 
-  
-//     res.status(200).json({
-//       message: 'File uploaded successfully',
-//       file: file,
+
+// aws.config.update({
+//   accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+//   secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+//   region: process.env.AWS_REGION,
+// }); 
+
+// const s3 = new aws.S3();
+
+// const upload = multer({
+//   storage: multerS3({
+//     s3,
+//     bucket: process.env.AWS_BUCKET_NAME,
+//     metadata: (req:any, file:any, cb:any) => {
+//       cb(null, { fieldName: file.fieldname });
+//     },
+//       key: (req: any, file: any, cb: any) => {
+//       const fileName = `uploads/${Date.now()}-${file.originalname}`;
+//       cb(null, fileName);
+//     },
+//   }),
+// });
+
+// const uploadMiddleware = upload.single('file'); 
+
+// function runMiddleware(req: any, file: any, fn: any) {
+//   return new Promise((resolve, reject) => {
+//     fn(req, res, (result) => {
+//       if (result instanceof Error) {
+//         return reject(result);
+//       }
+//       return resolve(result);
 //     });
 //   });
+// }
 
-// export default handler;
+// export default async function POST(req:any, res:any) {
+  
+//     await Connection()
+
+//     try {
+//       await runMiddleware(req, res, uploadMiddleware);
+
+//       const file = new imageModel({
+//         name: req.file.originalname,
+//         url: req.file.location, 
+//       });
+//       await file.save();
+
+//       res.status(200).json({ success: true, message: 'File uploaded successfully!', file });
+//     } catch (error) {
+//       console.error('Error uploading file:', error);
+//       res.status(500).json({ success: false, message: 'File upload failed.', error });
+//     }
+
+// }
 
 // export const config = {
 //   api: {
 //     bodyParser: false, 
 //   },
 // };
-
-
-
-
-
-
-
-
-
-
-
-
-import nextConnect from 'next-connect';
-import multer from 'multer';
-import path from 'path';
-import { NextResponse } from 'next/server';
-
-// Configure Multer storage
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, path.join(process.cwd(), 'public'));
-  },
-  filename: (req, file, cb) => {
-    cb(null, `${Date.now()}-${file.originalname}`);
-  },
-});
-
-const upload = multer({ storage });
-
-const apiRoute = nextConnect({
-  onError: (err:any, req:any, res:any) => {
-  return  NextResponse.json(`Something went wrong: ${err}`);
-  },
-  onNoMatch: (req:any, res:any) => {
-    return   NextResponse.json(`Method ${req.method} not allowed`);
-  },
-});
-
-apiRoute.use(upload.single('file')); // Middleware to handle a single file upload
-
-apiRoute.post((req:any, res:any) => {
-  // Return the uploaded file information
-  return NextResponse.json({ message: 'File uploaded successfully', file: req.file });
-});
-
-export default apiRoute;
-
-export const config = {
-  api: {
-    bodyParser: false, // Disable Next.js body parsing to allow Multer to handle it
-  },
-};

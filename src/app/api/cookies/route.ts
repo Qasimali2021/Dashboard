@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
-import { cookies } from "next/headers";
+// import { cookies } from "next/headers";
 export async function GET(request:any) {
   try {
     const token = request.cookies.get("TokenValue")?.value;

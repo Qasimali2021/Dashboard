@@ -1,4 +1,4 @@
-import { NextResponse , NextRequest } from "next/server";
+import { NextResponse  } from "next/server";
 import PickedCarModel from "@/app/Models/picked_car";
 import Connection from "@/app/DbConnection/page";
 

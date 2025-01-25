@@ -2,30 +2,25 @@
 import React, { useState } from "react";
 import axios from 'axios'
 import { useRouter } from "next/navigation";
-import { headers } from "next/headers";
+
 export default function LoginPage() {
 
   const [email, setEmail] = useState<any>()
   const [password, setPassword] = useState<any>()
   const [message, setMessage] = useState();
   const router = useRouter();
-  const [file, setFile] = useState<any>()
   const handleSubmit = async (e: any) => {
 
-    // e.preventDefault();
-    // const result = await axios.post('http://localhost:3000/api/auth/login', {
-    //   email, password
+    e.preventDefault();
+    const result = await axios.post('http://localhost:3000/api/auth/login', {
+      email, password
       
-    // });
+    });
 
 
     /////////////Testing For File Upload //////////
 
-   e.preventDefault();
-    const result = await axios.post('http://localhost:3000/api/fileUpload', {
-     file
-      
-    });
+   
 
 
     setMessage(result.data.message);
@@ -45,7 +40,7 @@ export default function LoginPage() {
         </h2>
         <form onSubmit={handleSubmit} encType="multipart/form-data">
           {/* Email Field */}
-          {/* <div className="mb-4">
+          <div className="mb-4">
             <label
               htmlFor="email"
               className="block text-sm font-medium text-gray-700 mb-2"
@@ -60,27 +55,12 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-4 py-2 border rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
             />
-          </div> */}
-
-<div className="mb-6">
-            {/* <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Password
-            </label> */}
-            <input
-              type="file"
-              id="file"
-              name="file"
-              // placeholder="Enter your password"
-              onChange={(e) => setFile(e.target.files[0])}
-              className="w-full px-4 py-2 border rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
-            />
           </div>
 
+           
+
           {/* Password Field */}
-          {/* <div className="mb-6">
+          <div className="mb-6">
             <label
               htmlFor="password"
               className="block text-sm font-medium text-gray-700 mb-2"
@@ -95,7 +75,7 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               className="w-full px-4 py-2 border rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
             />
-          </div> */}
+          </div>
 
           {/* Login Button */}
           <button onClick={handleSubmit}
