@@ -1,9 +1,9 @@
 import driverModel from "@/app/Models/user";
-import { NextRequest } from "next/server";
+
 import { NextResponse } from "next/server";
 import Connection from "@/app/DbConnection/page";
 import bcrypt from "bcrypt";
-export const POST =async(req:any, res:any)=>{
+export const POST =async(req:any)=>{
     await Connection();
     const{fullName,email,branch ,role ,password,phone} = await req.json();
     try {   

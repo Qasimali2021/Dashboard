@@ -1,10 +1,9 @@
-import { NextResponse, NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import PickedCarModel from "@/app/Models/picked_car";
 import Connection from "@/app/DbConnection/page";
-import DroppedCarModel from "@/app/Models/dropCar";
 
 
-// View The Record  
+
 
 export const GET = async (req: any, { params }: any) => {
     await Connection();
@@ -69,14 +68,12 @@ export const POST = async (req: any, { params }: any) => {
     console.log("ID Is : ", id);
     try {
         await Connection();
-        const dropCar = await PickedCarModel.findById(id);
-        if (!dropCar) {
-            return NextResponse.json({ message: "Car could'nt droped " });
+    
+       const carDelete = await PickedCarModel.findByIdAndDelete(id);
+        if (!carDelete){
+            return NextResponse.json({message:"Car's did not deleted"})
         }
-        const droppedCar = new DroppedCarModel(dropCar.toObject());
-        await droppedCar.save();
-        await PickedCarModel.findByIdAndDelete(id);
-        return NextResponse.json({ message: 'Car dropped successfully', droppedCar });
+        return NextResponse.json({ message: 'Car Dleted  successfully'});
     } catch (error) {
         return NextResponse.json({ message: "Error In TryCatch Block" });
     }

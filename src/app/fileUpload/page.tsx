@@ -1,82 +1,107 @@
-'use client'
-import React, { useState } from "react";
-import axios from 'axios'
-import { useRouter } from "next/navigation";
-import { headers } from "next/headers";
-export default function LoginPage() {
+// 'use client'
+// import React from 'react'
+// import { CldUploadWidget } from 'next-cloudinary'
+// const MyComponent = () => {
+//     return (
+//         <CldUploadWidget uploadPreset="apz0wmnz">
+//             {({ open }) => (
+//                 <button
+//                     className="bg-red-600 p-4 rounded-lg"
+//                     onClick={() => open && open()}
+//                 >
+//                     Upload
+//                 </button>
+//             )}
+//         </CldUploadWidget>
+//     );
+// };
 
-  const [email, setEmail] = useState<any>()
-  const [password, setPassword] = useState<any>()
-  const [message, setMessage] = useState();
-  const router = useRouter();
-  const [file, setFile] = useState<any>()
-  const handleSubmit = async (e: any) => {
-
-    // e.preventDefault();
-    // const result = await axios.post('http://localhost:3000/api/auth/login', {
-    //   email, password
-      
-    // });
-
-
-    /////////////Testing For File Upload //////////
-
-   e.preventDefault();
-    const result = await axios.post('http://localhost:3000/api/fileUpload', {
-     file
-      
-    });
+// export default MyComponent;
 
 
-    setMessage(result.data.message);
-    console.log(result.data.message)
+"use client";
 
-    if (result.data.status == '200') {
-      router.push('/')
-    }
+// import { useRouter } from "next/navigation";
+import { useState } from "react";
+export default function FileUpload() {
+    const [file, setFile] = useState(null);
+    const [uploading, setUploading] = useState(false);
+    const [message, setMessage] = useState("");
+ 
+    const handleFileChange = (e:any) => {
+        setFile(e.target.files[0]);
+    };
 
-  }
+    const handleSubmit = async (e:any) => {
+        e.preventDefault();
+        if (!file) {
+            setMessage("Please select a file first!");
+            return;
+        }
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-500 to-purple-600">
-      <div className="bg-white shadow-lg rounded-lg p-8 max-w-md w-full">
-        <h2 className="text-3xl font-bold text-gray-800 text-center mb-6">
-        File Upload
-        </h2>
-        <form onSubmit={handleSubmit} encType="multipart/form-data">
-      
-<div className="mb-6">
-          
-            <input
-              type="file"
-              id="file"
-              name="file"
-              
-              onChange={(e) => setFile(e.target.files[0])}
-              className="w-full px-4 py-2 border rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
-            />
-          </div>
+        setUploading(true);
+        setMessage("");
 
-         
-          <button
-            type="submit"
-            className="w-full py-2 px-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg shadow-lg transition-all"
-          >
-            Login
-          </button>
-        </form>
+        const formData = new FormData();
+        formData.append("file", file);
 
-        {/* Footer */}
-        <div className="text-center mt-6 text-sm text-gray-600">
-          Don't have an account?{" "}
-          <a
-            href="/signup"
-            className="text-blue-500 hover:underline"
-          >
-            Sign Up
-          </a>
+        try {
+            const response = await fetch("http://localhost:3000/api/upload", {
+                method: "POST",
+                body: formData,
+            });
+            if (response.ok) {
+                setMessage("File uploaded successfully!");
+                setFile(null);
+                
+                
+            } else {
+                setMessage("File upload failed. Please try again.");
+            }
+        } catch (error) {
+            console.error("Error uploading file:", error);
+            setMessage("Something went wrong. Please try again.");
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    return (
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-6">
+            <form
+                className="bg-white p-6 rounded-lg shadow-md w-full max-w-md"
+                onSubmit={handleSubmit}
+            >
+                <h2 className="text-2xl font-semibold mb-4 text-center">
+                    Upload Your File
+                </h2>
+                <div className="mb-4">
+                    <label
+                        htmlFor="fileInput"
+                        className="block text-gray-700 font-medium mb-2"
+                    >
+                        Select File
+                    </label>
+                    <input
+                        id="fileInput"
+                        type="file"
+                        className="block w-full text-gray-800 border border-gray-300 rounded-lg p-2"
+                        onChange={handleFileChange}
+                    />
+                </div>
+                <button
+                    type="submit"
+                    disabled={uploading}
+                    className="w-full bg-blue-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+                >
+                    {uploading ? "Uploading..." : "Upload"}
+                </button>
+                {message && (
+                    <p className="mt-4 text-center text-sm font-medium text-red-600">
+                        {message}
+                    </p>
+                )}
+            </form>
         </div>
-      </div>
-    </div>
-  );
+    );
 }

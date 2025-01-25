@@ -1,4 +1,4 @@
-import { NextResponse , NextRequest } from "next/server";
+import { NextResponse  } from "next/server";
 import PickedCarModel from "@/app/Models/picked_car";
 import Connection from "@/app/DbConnection/page";
 
@@ -7,8 +7,7 @@ import Connection from "@/app/DbConnection/page";
 
 export const GET =async(req:any)=>{
     await Connection();
-    
-    
+
         try {
           
             const result = await PickedCarModel.find();
