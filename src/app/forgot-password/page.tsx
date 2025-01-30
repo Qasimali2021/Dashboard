@@ -12,7 +12,7 @@ const NewPassword = () => {
         setError('');
         setMessage('');
         try {
-            const res = await axios.post('http://localhost:3000/api/CreateOtp/', {
+            const res = await axios.post('https://dashboardcodebotx-production.up.railway.app/api/CreateOtp/', {
                 email
             });
             setMessage(res.data.message);

@@ -12,7 +12,7 @@ export default function LoginPage() {
   const handleSubmit = async (e: any) => {
 
     e.preventDefault();
-    const result = await axios.post('http://localhost:3000/api/auth/login', {
+    const result = await axios.post('https://dashboardcodebotx-production.up.railway.app/api/auth/login', {
       email, password
       
     });

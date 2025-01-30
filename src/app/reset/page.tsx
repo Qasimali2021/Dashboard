@@ -17,7 +17,7 @@ const NewPassword = () => {
         setError('');
         setMessage('');
         try {
-            const res = await axios.post('http://localhost:3000/api/CreateOtp/reset-password', {
+            const res = await axios.post('https://dashboardcodebotx-production.up.railway.app/api/CreateOtp/reset-password', {
                otp, newPassword
             });
             setMessage(res.data.message);
