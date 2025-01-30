@@ -17,7 +17,7 @@ import mongoose from 'mongoose';
 
 const Connection = async () => {
     try {
-        await mongoose.connect('mongodb+srv://sabirtech:coinbounce@cluster0.3ofwpdj.mongodb.net/shabirstest');
+        await mongoose.connect('mongodb+srv://sabirtech:coinbounce@cluster0.3ofwpdj.mongodb.net/shabirstest?retryWrites=true&w=majority&appName=Cluster0');
 
         console.log("Database Connected Successfully");
     } catch (error) {
